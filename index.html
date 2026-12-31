@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="한율이 놀이터">
+<meta name="theme-color" content="#3a2040">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>한율이 놀이터</title>
+<meta name="claude:search" content="A calm educational play app for a six-year-old on iPad, themed around insects, flowers, stars and the night sky. Children play color-by-number, path tracing, connect-the-dots, find-the-bug, star sequence memory, wait-then-tap impulse games and breathing exercises, then earn insect stickers, with soft music-box background music. Bright pastel cards on a navy starry home screen.">
+<link rel="preload" href="fonts/gugi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=18">
+</head>
+<body>
+<div id="app">
+  <!-- 홈 -->
+  <section id="home" class="screen active">
+    <header class="home-head">
+      <div class="title-wrap">
+        <h1>한율이 놀이터</h1>
+        <p class="sub">몬테소리 놀이로 키우는 집중력 <span style="opacity:.5;font-size:12px">v18</span></p>
+      </div>
+      <div class="head-btns">
+        <button class="pill" id="btnBook">🐞 스티커북</button>
+        <button class="pill ghost" id="btnMusic" title="배경음악">🎵</button>
+        <button class="pill ghost" id="btnParent" title="부모님 (길게 누르기)">⚙️</button>
+      </div>
+    </header>
+    <div class="today" id="todayBox"></div>
+    <div class="game-grid" id="gameGrid"></div>
+  </section>
+
+  <!-- 단계 선택 -->
+  <section id="levels" class="screen">
+    <div class="topbar">
+      <button class="icon-btn back-btn" data-go="home">◀ 처음</button>
+      <h2 id="levelsTitle"></h2>
+      <span></span>
+    </div>
+    <p class="levels-desc" id="levelsDesc"></p>
+    <div class="level-grid" id="levelGrid"></div>
+  </section>
+
+  <!-- 놀이 -->
+  <section id="play" class="screen">
+    <div class="topbar">
+      <button class="icon-btn back-btn" id="btnPlayBack">◀ 뒤로</button>
+      <h2 id="playTitle"></h2>
+      <button class="icon-btn" id="btnSay">🔊</button>
+    </div>
+    <div class="hint" id="playHint"></div>
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <!-- 스티커북 -->
+  <section id="book" class="screen">
+    <div class="topbar">
+      <button class="icon-btn back-btn" data-go="home">◀ 처음</button>
+      <h2>한율이 스티커북</h2>
+      <span></span>
+    </div>
+    <p class="levels-desc" id="bookCount"></p>
+    <div class="book-grid" id="bookGrid"></div>
+  </section>
+
+  <!-- 부모 -->
+  <section id="parent" class="screen">
+    <div class="topbar">
+      <button class="icon-btn back-btn" data-go="home">◀ 처음</button>
+      <h2>부모님 화면</h2>
+      <span></span>
+    </div>
+    <div class="parent-body" id="parentBody"></div>
+  </section>
+
+  <!-- 보상 오버레이 -->
+  <div id="reward" class="overlay"></div>
+  <div id="posture" class="overlay"></div>
+  <div id="toast" class="toast"></div>
+</div>
+<script src="js/compat.js?v=18"></script>
+<script src="js/core.js?v=18"></script>
+  <script src="js/juice.js?v=18"></script>
+<script src="js/art.js?v=18"></script>
+<script src="js/games/colorbynum.js?v=18"></script>
+<script src="js/games/trace.js?v=18"></script>
+<script src="js/games/dots.js?v=18"></script>
+<script src="js/games/search.js?v=18"></script>
+<script src="js/games/starseq.js?v=18"></script>
+<script src="js/games/gonogo.js?v=18"></script>
+<script src="js/games/maze.js?v=18"></script>
+<script src="js/games/memory.js?v=18"></script>
+<script src="js/games/puzzle.js?v=18"></script>
+<script src="js/games/copy.js?v=18"></script>
+<script src="js/games/diff.js?v=18"></script>
+  <script src="js/games/erase.js?v=18"></script>
+  <script src="js/games/pattern.js?v=18"></script>
+  <script src="js/games/sort.js?v=18"></script>
+  <script src="js/games/order.js?v=18"></script>
+  <script src="js/games/carry.js?v=18"></script>
+  <script src="js/games/switch.js?v=18"></script>
+  <script src="js/games/still.js?v=18"></script>
+  <script src="js/games/hangul.js?v=18"></script>
+<script src="js/games/breath.js?v=18"></script>
+<script src="js/main.js?v=18"></script>
+</body>
+</html>
