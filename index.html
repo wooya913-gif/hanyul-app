@@ -8,104 +8,144 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="한율이 놀이터">
 <meta name="theme-color" content="#3a2040">
+<title>한율이 놀이터</title>
+<meta name="description" content="몬테소리 놀이로 키우는 집중력. 한글, 따라 그리기, 기다렸다 누르기, 숨쉬기까지 아이패드에서 하는 차분한 놀이터.">
+<!-- 카카오톡·메신저 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한율이 놀이터">
+<meta property="og:title" content="한율이 놀이터">
+<meta property="og:description" content="몬테소리 놀이로 키우는 집중력. 한글, 따라 그리기, 기다렸다 누르기, 숨쉬기까지 차분한 놀이 20가지.">
+<meta property="og:image" content="https://hanyul-app.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hanyul-app.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>한율이 놀이터</title>
-<meta name="claude:search" content="A calm educational play app for a six-year-old on iPad, themed around insects, flowers, stars and the night sky. Children play color-by-number, path tracing, connect-the-dots, find-the-bug, star sequence memory, wait-then-tap impulse games and breathing exercises, then earn insect stickers, with soft music-box background music. Bright pastel cards on a navy starry home screen.">
-<link rel="preload" href="fonts/gugi.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="preload" href="fonts/gugi.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
+<!-- 불러오는 동안 보이는 화면. 8초가 지나도 남아 있으면 다시 불러오기 버튼 -->
+<div id="boot" role="status" aria-live="polite">
+  <div class="boot-bug" aria-hidden="true">🐞</div>
+  <p id="bootMsg">놀이터 여는 중…</p>
+  <div class="boot-bar" aria-hidden="true"><i></i></div>
+  <button id="bootRetry" class="big-btn" type="button">다시 불러오기</button>
+  <noscript><p>이 앱은 자바스크립트를 켜야 열려요.</p></noscript>
+</div>
+<script>
+/* 옛 사파리에서도 도는 ES5만 사용 */
+(function () {
+  var r = document.getElementById('bootRetry');
+  r.onclick = function () { location.reload(); };
+  setTimeout(function () {
+    if (window.__booted) return;
+    document.getElementById('bootMsg').textContent = '앗, 놀이터를 여는 데 오래 걸려요. 인터넷을 확인하고 다시 불러와 주세요.';
+    document.getElementById('boot').className = 'slow';
+  }, 8000);
+})();
+</script>
 <div id="app">
   <!-- 홈 -->
-  <section id="home" class="screen active">
+  <main id="home" class="screen active" aria-hidden="false">
     <header class="home-head">
       <div class="title-wrap">
         <h1>한율이 놀이터</h1>
-        <p class="sub">몬테소리 놀이로 키우는 집중력 <span style="opacity:.5;font-size:12px">v18</span></p>
+        <p class="sub">몬테소리 놀이로 키우는 집중력 <span class="ver">v19</span></p>
       </div>
       <div class="head-btns">
-        <button class="pill" id="btnBook">🐞 스티커북</button>
-        <button class="pill ghost" id="btnMusic" title="배경음악">🎵</button>
-        <button class="pill ghost" id="btnParent" title="부모님 (길게 누르기)">⚙️</button>
+        <button class="pill" id="btnBook" aria-label="스티커북"><span aria-hidden="true">🐞</span><span class="lbl"> 스티커북</span></button>
+        <button class="pill ghost" id="btnMusic" aria-label="배경음악 켜고 끄기">🎵</button>
+        <button class="pill ghost" id="btnParent" aria-label="부모님 화면 (3초 길게 누르기)">⚙️</button>
       </div>
     </header>
     <div class="today" id="todayBox"></div>
     <div class="game-grid" id="gameGrid"></div>
-  </section>
+  </main>
 
   <!-- 단계 선택 -->
-  <section id="levels" class="screen">
+  <section id="levels" class="screen" aria-hidden="true">
     <div class="topbar">
       <button class="icon-btn back-btn" data-go="home">◀ 처음</button>
       <h2 id="levelsTitle"></h2>
-      <span></span>
+      <button class="icon-btn" id="btnFav" aria-pressed="false" aria-label="즐겨찾기에 넣기">🤍</button>
     </div>
     <p class="levels-desc" id="levelsDesc"></p>
     <div class="level-grid" id="levelGrid"></div>
   </section>
 
   <!-- 놀이 -->
-  <section id="play" class="screen">
+  <section id="play" class="screen" aria-hidden="true">
     <div class="topbar">
       <button class="icon-btn back-btn" id="btnPlayBack">◀ 뒤로</button>
       <h2 id="playTitle"></h2>
-      <button class="icon-btn" id="btnSay">🔊</button>
+      <button class="icon-btn" id="btnSay" aria-label="다시 듣기">🔊</button>
     </div>
-    <div class="hint" id="playHint"></div>
+    <div class="hint" id="playHint" aria-live="polite"></div>
     <div class="stage" id="stage"></div>
   </section>
 
   <!-- 스티커북 -->
-  <section id="book" class="screen">
+  <section id="book" class="screen" aria-hidden="true">
     <div class="topbar">
       <button class="icon-btn back-btn" data-go="home">◀ 처음</button>
       <h2>한율이 스티커북</h2>
-      <span></span>
+      <span class="topbar-spacer"></span>
     </div>
     <p class="levels-desc" id="bookCount"></p>
     <div class="book-grid" id="bookGrid"></div>
   </section>
 
   <!-- 부모 -->
-  <section id="parent" class="screen">
+  <section id="parent" class="screen" aria-hidden="true">
     <div class="topbar">
       <button class="icon-btn back-btn" data-go="home">◀ 처음</button>
       <h2>부모님 화면</h2>
-      <span></span>
+      <span class="topbar-spacer"></span>
     </div>
     <div class="parent-body" id="parentBody"></div>
   </section>
 
-  <!-- 보상 오버레이 -->
-  <div id="reward" class="overlay"></div>
-  <div id="posture" class="overlay"></div>
-  <div id="toast" class="toast"></div>
+  <!-- 보상·자세 알림 -->
+  <div id="reward" class="overlay" role="dialog" aria-modal="true" aria-label="놀이 끝"></div>
+  <div id="posture" class="overlay" role="alertdialog" aria-modal="true" aria-label="기지개 시간"></div>
 </div>
-<script src="js/compat.js?v=18"></script>
-<script src="js/core.js?v=18"></script>
-  <script src="js/juice.js?v=18"></script>
-<script src="js/art.js?v=18"></script>
-<script src="js/games/colorbynum.js?v=18"></script>
-<script src="js/games/trace.js?v=18"></script>
-<script src="js/games/dots.js?v=18"></script>
-<script src="js/games/search.js?v=18"></script>
-<script src="js/games/starseq.js?v=18"></script>
-<script src="js/games/gonogo.js?v=18"></script>
-<script src="js/games/maze.js?v=18"></script>
-<script src="js/games/memory.js?v=18"></script>
-<script src="js/games/puzzle.js?v=18"></script>
-<script src="js/games/copy.js?v=18"></script>
-<script src="js/games/diff.js?v=18"></script>
-  <script src="js/games/erase.js?v=18"></script>
-  <script src="js/games/pattern.js?v=18"></script>
-  <script src="js/games/sort.js?v=18"></script>
-  <script src="js/games/order.js?v=18"></script>
-  <script src="js/games/carry.js?v=18"></script>
-  <script src="js/games/switch.js?v=18"></script>
-  <script src="js/games/still.js?v=18"></script>
-  <script src="js/games/hangul.js?v=18"></script>
-<script src="js/games/breath.js?v=18"></script>
-<script src="js/main.js?v=18"></script>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<!-- 기능별 파일 (순서 중요) -->
+<script src="js/compat.js?v=19"></script>
+<script src="js/util.js?v=19"></script>
+<script src="js/store.js?v=19"></script>
+<script src="js/audio.js?v=19"></script>
+<script src="js/ui.js?v=19"></script>
+<script src="js/core.js?v=19"></script>
+<script src="js/juice.js?v=19"></script>
+<script src="js/art.js?v=19"></script>
+<script src="js/games/colorbynum.js?v=19"></script>
+<script src="js/games/trace.js?v=19"></script>
+<script src="js/games/dots.js?v=19"></script>
+<script src="js/games/search.js?v=19"></script>
+<script src="js/games/starseq.js?v=19"></script>
+<script src="js/games/gonogo.js?v=19"></script>
+<script src="js/games/maze.js?v=19"></script>
+<script src="js/games/memory.js?v=19"></script>
+<script src="js/games/puzzle.js?v=19"></script>
+<script src="js/games/copy.js?v=19"></script>
+<script src="js/games/diff.js?v=19"></script>
+<script src="js/games/erase.js?v=19"></script>
+<script src="js/games/pattern.js?v=19"></script>
+<script src="js/games/sort.js?v=19"></script>
+<script src="js/games/order.js?v=19"></script>
+<script src="js/games/carry.js?v=19"></script>
+<script src="js/games/switch.js?v=19"></script>
+<script src="js/games/still.js?v=19"></script>
+<script src="js/games/hangul.js?v=19"></script>
+<script src="js/games/breath.js?v=19"></script>
+<script src="js/home.js?v=19"></script>
+<script src="js/parent.js?v=19"></script>
+<script src="js/wellbeing.js?v=19"></script>
+<script src="js/onboarding.js?v=19"></script>
+<script src="js/main.js?v=19"></script>
 </body>
 </html>

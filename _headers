@@ -1,8 +1,31 @@
-/index.html
-  Cache-Control: no-cache, no-store, must-revalidate
+# 클라우드플레어 페이지 응답 머리글
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# 화면과 버전 파일은 늘 새로
 /
+  Cache-Control: no-cache, no-store, must-revalidate
+/index.html
   Cache-Control: no-cache, no-store, must-revalidate
 /version.txt
   Cache-Control: no-cache, no-store, must-revalidate
 /sw.js
   Cache-Control: no-cache
+
+# 코드와 스타일: 주소에 ?v=버전이 붙어 바뀌면 새로 받으므로 하루 캐시
+/js/*
+  Cache-Control: public, max-age=86400
+/style.css
+  Cache-Control: public, max-age=86400
+
+# 녹음 목소리·글꼴·음악: 거의 안 바뀌어서 오래 캐시 (바꿀 때는 ?v= 값을 올림)
+/voice/*
+  Cache-Control: public, max-age=2592000
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/bgm.mp3
+  Cache-Control: public, max-age=2592000
+/og.png
+  Cache-Control: public, max-age=86400
